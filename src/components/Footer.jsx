@@ -2,7 +2,7 @@ import React from 'react';
 import { Crown, Heart, MapPin, Phone, MessageCircle, ArrowUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-const Footer = ({ onOpenBooking }) => {
+const Footer = ({ onOpenBooking, onNavigate }) => {
   const { t } = useLanguage();
 
   const scrollToTop = () => {
@@ -95,7 +95,20 @@ const Footer = ({ onOpenBooking }) => {
             <ul className="space-y-2 text-[#5c4a3e] font-medium">
               <li><a href="#about" className="hover:text-amber-800 transition-colors">{t('होटल परिचय व आस्था', 'About Hotel Daksh')}</a></li>
               <li><a href="#why-choose" className="hover:text-amber-800 transition-colors font-bold text-amber-900">{t('होटल दक्ष ही क्यों? (तुलना)', 'Why Choose Us? (Comparison)')}</a></li>
-              <li><a href="#blogs" className="hover:text-amber-800 transition-colors font-bold text-amber-900">{t('यात्रा ब्लॉग व गाइड (Blog)', 'Khatu Yatra Blog & Guides')}</a></li>
+              <li>
+                <a
+                  href="/blog"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate('/blog');
+                    }
+                  }}
+                  className="hover:text-amber-800 transition-colors font-bold text-amber-900"
+                >
+                  {t('यात्रा ब्लॉग व गाइड (Blog)', 'Khatu Yatra Blog & Guides')}
+                </a>
+              </li>
               <li><a href="#gallery" className="hover:text-amber-800 transition-colors">{t('चित्र वीथिका (Gallery)', 'Photo Gallery')}</a></li>
               <li><a href="#contact" className="hover:text-amber-800 transition-colors">{t('स्थान, पता व मार्ग नक्शा', 'Location & Route Map')}</a></li>
               <li><a href="tel:+918104053931" className="hover:text-amber-800 transition-colors">+91 81040 53931</a></li>

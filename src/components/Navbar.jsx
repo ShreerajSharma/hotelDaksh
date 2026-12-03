@@ -3,7 +3,7 @@ import { Phone, MessageCircle, Menu, X, Sparkles, MapPin, ChevronRight, Calendar
 import { useLanguage } from '../context/LanguageContext';
 import LanguageToggle from './LanguageToggle';
 
-const Navbar = ({ onOpenBooking }) => {
+const Navbar = ({ onOpenBooking, onNavigate, currentPath = '/' }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t, isHindi } = useLanguage();
@@ -35,7 +35,7 @@ const Navbar = ({ onOpenBooking }) => {
     { name: 'पवित्र धाम', href: '#about', english: 'Sanctuary' },
     { name: 'यात्री सुविधाएं', href: '#amenities', english: 'Amenities' },
     { name: 'आरती समय', href: '#khatu-guide', english: 'Aarti Times' },
-    { name: 'यात्रा ब्लॉग', href: '#blogs', english: 'Blog' },
+    { name: 'यात्रा ब्लॉग', href: '/blog', english: 'Blog', isRoute: true },
     { name: 'चित्र वीथिका', href: '#gallery', english: 'Gallery' },
     { name: 'प्रश्न (FAQ)', href: '#faq', english: 'FAQ' },
     { name: 'स्थान व संपर्क', href: '#contact', english: 'Location' },
@@ -92,7 +92,16 @@ const Navbar = ({ onOpenBooking }) => {
         <div className="max-w-6xl mx-auto px-3.5 sm:px-6 flex justify-between items-center gap-2">
           
           {/* Brand Logo - Compact on mobile */}
-          <a href="#home" className="flex items-center gap-2 sm:gap-3 group shrink-0 min-w-0">
+          <a
+            href="/"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('/');
+              }
+            }}
+            className="flex items-center gap-2 sm:gap-3 group shrink-0 min-w-0"
+          >
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-200 p-0.5 shadow-sm group-hover:scale-105 transition-transform shrink-0">
               <div className="w-full h-full bg-[#faf8f5] rounded-full flex items-center justify-center text-amber-800 text-xs sm:text-sm font-bold">
                 🦚
@@ -110,15 +119,26 @@ const Navbar = ({ onOpenBooking }) => {
 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-5">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-xs font-semibold text-[#4a3b32] hover:text-amber-800 transition-colors tracking-wide py-1"
-              >
-                {isHindi ? link.name : link.english}
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = link.isRoute && currentPath.startsWith('/blog');
+              return (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate(link.href);
+                    }
+                  }}
+                  className={`text-xs font-semibold transition-colors tracking-wide py-1 ${
+                    isActive ? 'text-amber-800 underline underline-offset-4' : 'text-[#4a3b32] hover:text-amber-800'
+                  }`}
+                >
+                  {isHindi ? link.name : link.english}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Desktop Right Action Buttons */}
@@ -178,7 +198,13 @@ const Navbar = ({ onOpenBooking }) => {
                   <a
                     key={link.name}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(link.href);
+                      }
+                      setMobileMenuOpen(false);
+                    }}
                     className="text-sm font-bold text-[#2c221e] hover:text-amber-800 transition-colors py-2.5 px-3 rounded-xl hover:bg-amber-500/10 flex items-center justify-between border-b border-amber-500/10 last:border-0"
                   >
                     <span>{isHindi ? link.name : link.english}</span>

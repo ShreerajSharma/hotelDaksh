@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -16,39 +16,100 @@ import BookingModal from './components/BookingModal';
 import { MessageCircle, Phone, Calendar } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
 
+function getInitialRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const blogQuery = params.get('blog');
+  if (blogQuery) return `/blog/${blogQuery}`;
+  return window.location.pathname || '/';
+}
+
 function App() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [bookingData, setBookingData] = useState({});
+  const [currentPath, setCurrentPath] = useState(getInitialRoute);
   const { t } = useLanguage();
+
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(getInitialRoute());
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = useCallback((target) => {
+    if (target.startsWith('#')) {
+      if (currentPath !== '/') {
+        window.history.pushState({}, '', '/');
+        setCurrentPath('/');
+        setTimeout(() => {
+          const el = document.querySelector(target);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 80);
+      } else {
+        const el = document.querySelector(target);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+
+    window.history.pushState({}, '', target);
+    setCurrentPath(target);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [currentPath]);
 
   const handleOpenBooking = (data = {}) => {
     setBookingData(data);
     setIsBookingOpen(true);
   };
 
+  const isBlogPage = currentPath === '/blog' || currentPath.startsWith('/blog/');
+  const activeBlogSlug = currentPath.startsWith('/blog/')
+    ? currentPath.replace('/blog/', '').split('/')[0]
+    : null;
+
   return (
     <div className="min-h-screen bg-[#faf8f5] text-[#2c221e] relative selection:bg-amber-400/40 selection:text-amber-950 overflow-x-hidden">
       
       {/* White Spiritual Navigation Header */}
-      <Navbar onOpenBooking={handleOpenBooking} />
+      <Navbar
+        onOpenBooking={handleOpenBooking}
+        onNavigate={navigate}
+        currentPath={currentPath}
+      />
 
-      {/* Main Sections */}
-      <main>
-        <Hero onOpenBooking={handleOpenBooking} />
-        <Rooms onOpenBooking={handleOpenBooking} />
-        <WhyChooseUs onOpenBooking={handleOpenBooking} />
-        <About />
-        <Amenities />
-        <TempleGuide />
-        <Gallery />
-        <Reviews />
-        <BlogSection onOpenBooking={handleOpenBooking} />
-        <FAQ onOpenBooking={handleOpenBooking} />
-        <ContactMap />
-      </main>
+      {/* Main Content or Dedicated Blog Page */}
+      {isBlogPage ? (
+        <main>
+          <BlogSection
+            onOpenBooking={handleOpenBooking}
+            isStandalonePage={true}
+            activeSlug={activeBlogSlug}
+            onNavigate={navigate}
+          />
+        </main>
+      ) : (
+        <main>
+          <Hero onOpenBooking={handleOpenBooking} />
+          <Rooms onOpenBooking={handleOpenBooking} />
+          <WhyChooseUs onOpenBooking={handleOpenBooking} />
+          <About />
+          <Amenities />
+          <TempleGuide />
+          <Gallery />
+          <Reviews />
+          <BlogSection
+            onOpenBooking={handleOpenBooking}
+            isStandalonePage={false}
+            onNavigate={navigate}
+          />
+          <FAQ onOpenBooking={handleOpenBooking} />
+          <ContactMap />
+        </main>
+      )}
 
       {/* Footer */}
-      <Footer onOpenBooking={handleOpenBooking} />
+      <Footer onOpenBooking={handleOpenBooking} onNavigate={navigate} />
 
       {/* Booking Sheet / Modal */}
       <BookingModal 
