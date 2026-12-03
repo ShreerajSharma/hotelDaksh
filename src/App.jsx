@@ -8,6 +8,7 @@ import Amenities from './components/Amenities';
 import TempleGuide from './components/TempleGuide';
 import Gallery from './components/Gallery';
 import Reviews from './components/Reviews';
+import BlogSection from './components/BlogSection';
 import FAQ from './components/FAQ';
 import ContactMap from './components/ContactMap';
 import Footer from './components/Footer';
@@ -41,6 +42,7 @@ function App() {
         <TempleGuide />
         <Gallery />
         <Reviews />
+        <BlogSection onOpenBooking={handleOpenBooking} />
         <FAQ onOpenBooking={handleOpenBooking} />
         <ContactMap />
       </main>

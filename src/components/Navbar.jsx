@@ -35,6 +35,7 @@ const Navbar = ({ onOpenBooking }) => {
     { name: 'पवित्र धाम', href: '#about', english: 'Sanctuary' },
     { name: 'यात्री सुविधाएं', href: '#amenities', english: 'Amenities' },
     { name: 'आरती समय', href: '#khatu-guide', english: 'Aarti Times' },
+    { name: 'यात्रा ब्लॉग', href: '#blogs', english: 'Blog' },
     { name: 'चित्र वीथिका', href: '#gallery', english: 'Gallery' },
     { name: 'प्रश्न (FAQ)', href: '#faq', english: 'FAQ' },
     { name: 'स्थान व संपर्क', href: '#contact', english: 'Location' },

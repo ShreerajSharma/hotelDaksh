@@ -2,26 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://hoteldakshkhatu.com/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <loc>https://www.hoteldaksh.in/</loc>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://hoteldakshkhatu.com/shyam-baba.jpg</image:loc>
+      <image:loc>https://www.hoteldaksh.in/shyam-baba.jpg</image:loc>
       <image:title>Shree Khatu Shyam Ji Shringar Darshan - Hotel Daksh Khatu</image:title>
-      <image:caption>Hotel Daksh is just 10 minutes walk from Shree Khatu Shyam Ji Temple</image:caption>
+      <image:caption>Hotel Daksh is just 500 meters walk from Shree Khatu Shyam Ji Temple</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://hoteldakshkhatu.com/rooms/deluxe-double.jpg</image:loc>
+      <image:loc>https://www.hoteldaksh.in/rooms/deluxe-double.jpg</image:loc>
       <image:title>Deluxe Double Room (2 Adults + 1 Child) - Hotel Daksh</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://hoteldakshkhatu.com/rooms/triple-room.jpg</image:loc>
+      <image:loc>https://www.hoteldaksh.in/rooms/triple-room.jpg</image:loc>
       <image:title>Triple Room (1 Double + 1 Single Bed) - Hotel Daksh</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://hoteldakshkhatu.com/rooms/deluxe-family.jpg</image:loc>
+      <image:loc>https://www.hoteldaksh.in/rooms/deluxe-family.jpg</image:loc>
       <image:title>Deluxe Family Room (2 Large Double Beds) - Hotel Daksh</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://www.hoteldaksh.in/?blog=best-hotel-near-khatu-shyam-mandir-500m-parking</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.hoteldaksh.in/?blog=khatu-shyamji-aarti-timings-darshan-guide-2026</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.hoteldaksh.in/?blog=how-to-reach-khatu-shyamji-delhi-jaipur-ringas</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.hoteldaksh.in/?blog=family-hotel-sattvik-food-khatu-shyamji</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>
