@@ -575,7 +575,7 @@ const BlogSection = ({
 
         {/* Blog Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {filteredBlogs.map((blog) => (
+          {(isStandalonePage ? filteredBlogs : filteredBlogs.slice(0, 4)).map((blog) => (
             <article
               key={blog.id}
               onClick={() => goToArticle(blog.slug)}
@@ -657,7 +657,12 @@ const BlogSection = ({
               className="btn-kesar-gold px-6 py-3 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-md"
             >
               <BookOpen className="w-4 h-4" />
-              <span>{t('सभी यात्रा ब्लॉग पेज पर देखें', 'Open Dedicated Blog Page')}</span>
+              <span>
+                {t(
+                  `सभी ${allBlogs.length} यात्रा ब्लॉग देखें`,
+                  `Explore All ${allBlogs.length} Khatu Guides`
+                )}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
