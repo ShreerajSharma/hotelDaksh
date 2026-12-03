@@ -119,8 +119,8 @@ Allow: /
 # ------------------------------------------------------------------------------
 # SITEMAPS & STRUCTURED AI KNOWLEDGE BASES
 # ------------------------------------------------------------------------------
-Sitemap: https://hoteldakshkhatu.com/sitemap.xml
+Sitemap: https://www.hoteldaksh.in/sitemap.xml
 
 # LLM Standard Knowledge Manifests for Generative Engines:
-# Primary Summary: https://hoteldakshkhatu.com/llms.txt
-# Comprehensive Full Knowledge: https://hoteldakshkhatu.com/llms-full.txt
+# Primary Summary: https://www.hoteldaksh.in/llms.txt
+# Comprehensive Full Knowledge: https://www.hoteldaksh.in/llms-full.txt
